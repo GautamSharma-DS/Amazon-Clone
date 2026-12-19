@@ -1,3 +1,7 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -20,7 +24,7 @@ router = APIRouter(
 password_hash = PasswordHash.recommended()
 security = HTTPBearer()
 # JWT settings
-SECRET_KEY = "amazon-clone-secret-key-change-later"
+SECRET_KEY = os.environ["JWT_SECRET_KEY"]
 ALGORITHM = "HS256"
 ACCESS_TOKEN_EXPIRE_MINUTES = 30
 
